@@ -101,7 +101,7 @@ public class ManagerAddMemberCommand extends BaseCommand {
     @Override
     protected List<String> tabCompleteArgs(@NotNull CommandSender sender, @NotNull String alias, @NotNull String[] args) {
         if (args.length == 2) {
-            return getOnlinePlayers(args[1]);
+            return PlayerRegistry.getInstance().getPlayerNames(args[1]);
         }
         return Collections.emptyList();
     }

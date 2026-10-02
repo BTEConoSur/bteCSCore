@@ -128,9 +128,10 @@ public class ProjectTransferCommand extends BaseCommand {
 
     @Override
     protected List<String> tabCompleteArgs(@NotNull CommandSender sender, @NotNull String alias, @NotNull String[] args) {
-        Player player = PlayerRegistry.getInstance().get(sender);
+        PlayerRegistry pr = PlayerRegistry.getInstance();
+        Player player = pr.get(sender);
         if (args.length == 1) return ProyectoRegistry.getInstance().getIdsByLider(player).stream().filter(p -> p.toLowerCase().startsWith(args[0].toLowerCase())).toList();
-        if (args.length == 2) return getOnlinePlayers(args[1]);
+        if (args.length == 2) return pr.getPlayerNames(args[1]);
         return Collections.emptyList();
     }
 

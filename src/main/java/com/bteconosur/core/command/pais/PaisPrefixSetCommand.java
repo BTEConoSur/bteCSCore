@@ -53,7 +53,7 @@ public class PaisPrefixSetCommand extends BaseCommand {
     @Override
     protected List<String> tabCompleteArgs(@NotNull CommandSender sender, @NotNull String alias, @NotNull String[] args) {
         if (args.length == 1) {
-            return getOnlinePlayers(args[0]);
+            return PlayerRegistry.getInstance().getPlayerNames(args[0]);
         }
         return Collections.emptyList();
     }

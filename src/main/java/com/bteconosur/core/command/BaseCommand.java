@@ -443,20 +443,4 @@ public abstract class BaseCommand extends Command {
         return permission;
     }
 
-    /**
-     * Proporciona sugerencias de nombres de jugadores en línea para autocompletado.
-     *
-     * @param currentArg fragmento actual del argumento que se está completando.
-     * @return lista de nombres de jugadores que coinciden con el fragmento.
-     */
-    protected List<String> getOnlinePlayers(String currentArg) {
-        List<String> players = new ArrayList<>();
-        for (Player player : plugin.getServer().getOnlinePlayers()) {
-            if (player.getName().toLowerCase().startsWith(currentArg.toLowerCase())) {
-                players.add(player.getName());
-            }
-        }
-        return players;
-    }
-
 }
