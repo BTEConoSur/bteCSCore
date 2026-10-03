@@ -91,4 +91,25 @@ public enum Language {
     public static Language getInternationalDefault() {
         return Language.getByCode(ConfigHandler.getInstance().getConfig().getString("international-default-language").toUpperCase());
     }
+
+    /**
+     * Obtiene el nombre del idioma en formato de Minecraft para mostrar en mensajes.
+     *
+     * @param language idioma para el que se quiere obtener el nombre.
+     * @return nombre del idioma en formato de Minecraft.
+     */
+    public String getDisplayMCName(Language language) {
+        return LanguageHandler.getText(language, "placeholder.lang-mc." + this.getCode());
+    }
+
+    /**
+    * Obtiene el nombre del idioma en formato de Discord para mostrar en mensajes.
+    *
+    * @param language idioma para el que se quiere obtener el nombre.
+    * @return nombre del idioma en formato de Discord.
+    */
+    public String getDisplayDSName(Language language) {
+        return LanguageHandler.getText(language, "placeholder.lang-ds." + this.getCode());
+    }
+    
 }

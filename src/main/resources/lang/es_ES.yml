@@ -616,6 +616,8 @@ language:
   switch: "<green>Idioma establecido a <yellow>%language%</yellow>." # %language% -> Idioma establecido.
   not-supported: "El idioma <yellow>%language%</yellow> que tienes en Minecraft no está disponible. Se ha puesto el inglés por defecto. Si quieres que tu idioma esté disponible, contacta con los administradores para saber cómo aportar." # %language% -> Idioma proporcionado.
   default: "<green>Detectamos que tu Minecraft está en %language%. Se ha establecido como idioma por defecto. Si quieres cambiarlo, usa /idioma."
+  already: "<yellow>El idioma de <yellow>%player.nombre%</yellow> ya estaba establecido a <yellow>%language%</yellow>.</yellow>" # %language% -> Idioma establecido.
+  not-found: "No se encontró ningún idioma con el código <yellow>%search%</yellow>."
 config-updated: "<green>Configuración actualizada.</green>"
 
 nightvision:
@@ -1064,15 +1066,20 @@ nickname:
 country-prefix:
   set: "<green>El prefijo de país de %player.nombre% ha sido cambiado a <reset>%player.paisPrefix%<green>."
   switched: "<aqua>Tu prefijo de país ha sido cambiado a <reset>%player.paisPrefix%<aqua>."
+  already: "<yellow>%player.nombre%</yellow> ya tiene el prefijo de país <reset>%player.paisPrefix%<yellow>." 
 rango:
   set: "<green>El rango de <yellow>%player.nombre% <green>ha sido cambiado a <yellow>%rango.nombre%<green>."
   switch: "<aqua>Tu rango ha sido cambiado a <yellow>%rango.nombre%<aqua>."
   promote-staff-log: "💪 | **%player.nombre%** ha promovido a **%player.nombre.1%** al tipo de usuario **%rango.nombre%**."
+  not-found: "No se encontró el rango de usuario <yellow>%search%</yellow>."
+  already: "El jugador <yellow>%player.nombre%</yellow> ya tiene el rango de usuario <yellow>%rango.nombre%</yellow>."
 tipo:
   set: "<green>El tipo de usuario de <yellow>%player.nombre% <green>ha sido cambiado a <yellow>%tipo.nombre%<green>."
   switch: "<aqua>Tu tipo de usuario ha sido cambiado a <yellow>%tipo.nombre%<aqua>."
   promote-log: "💪 | **%player.nombre%** ha sido promovido al tipo de usuario **%tipo.nombre%**."
   promote-staff-log: "💪 | **%player.nombre%** ha promovido a **%player.nombre.1%** al tipo de usuario **%tipo.nombre%**."
+  not-found: "No se encontró el tipo de usuario <yellow>%search%</yellow>."
+  already: "El jugador <yellow>%player.nombre%</yellow> ya tiene el tipo de usuario <yellow>%tipo.nombre%</yellow>."
 ds-schematic:
   success: "Schematic encontrado:"
   not-found: "No se encontró ningún schematic con el nombre **%nombre%**."

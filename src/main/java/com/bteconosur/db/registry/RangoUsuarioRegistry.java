@@ -59,6 +59,15 @@ public class RangoUsuarioRegistry extends Registry<Long, RangoUsuario> {
         return null;
     }
 
+    /**
+     * Obtiene los nombres de todos los rangos de usuario cargados.
+     *
+     * @return lista de nombres de rangos.
+     */
+    public List<String> getRangosNames() {
+        return loadedObjects.values().stream().map(RangoUsuario::getNombre).toList();
+    }   
+
     /** @return rango Admin. */
     public RangoUsuario getAdmin() {
         return get("Admin");

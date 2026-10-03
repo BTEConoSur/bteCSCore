@@ -26,7 +26,7 @@ public class TourCommand extends BaseCommand {
         .stream().map(Pais::getNombre).collect(Collectors.toSet());
 
     public TourCommand() {
-        super("tour", "[pais]", "btecs.command.tour", CommandMode.BOTH);
+        super("tour", "[pais]", "btecs.command.tour", CommandMode.PLAYER_ONLY);
         this.addSubcommand(new TourHereCommand());
         this.addSubcommand(new GenericHelpCommand(this));
     }

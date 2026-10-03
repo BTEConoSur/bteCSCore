@@ -197,6 +197,19 @@ public class PlayerRegistry extends Registry<UUID, Player> {
     }
 
     /**
+     * Obtiene los nombres de todos los jugadores conectados.
+     *
+     * @return lista de nombres.
+     */
+    public List<String> getOnlinePlayerNames() {
+        return Bukkit.getOnlinePlayers()
+                .stream()
+                .map(org.bukkit.entity.Player::getName)
+                .sorted()
+                .collect(Collectors.toList());
+    }
+
+    /**
      * Obtiene los nombres de todos los jugadores cargados.
      * Si no se proporciona un filtro, devuelve todos los nombres de jugadores conectados.
      *
@@ -205,10 +218,7 @@ public class PlayerRegistry extends Registry<UUID, Player> {
      */
     public List<String> getPlayerNames(String startWith) {
         if (startWith == null || startWith.length() < 1)
-            return Bukkit.getOnlinePlayers()
-                .stream()
-                .map(org.bukkit.entity.Player::getName)
-                .collect(Collectors.toList());
+            return getOnlinePlayerNames();
 
         String prefix = startWith.toLowerCase();
         return loadedObjects.values()

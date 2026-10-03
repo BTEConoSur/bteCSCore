@@ -139,6 +139,29 @@ public class PaisRegistry extends Registry<Long, Pais> {
     }
 
     /**
+     * Obtiene los nombres de todos los países cargados.
+     *
+     * @return lista de nombres de países.
+     */
+    public List<String> getPaisesNames() {
+        List<String> names = new ArrayList<>();
+        for (Pais pais : loadedObjects.values()) {
+            names.add(pais.getNombre());
+        }
+        return names;
+    }
+
+    public List<String> getPaisesNamesWithouthAnt() {
+        List<String> names = new ArrayList<>();
+        for (Pais pais : loadedObjects.values()) {
+            if (!pais.equals(getAntartida())) {
+                names.add(pais.getNombre());
+            }
+        }
+        return names;
+    }
+
+    /**
      * Obtiene todos los IDs de guild de Discord registrados.
      *
      * @return lista de IDs de guild.

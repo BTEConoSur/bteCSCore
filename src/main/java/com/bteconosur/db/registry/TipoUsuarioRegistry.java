@@ -59,6 +59,15 @@ public class TipoUsuarioRegistry extends Registry<Long, TipoUsuario> {
         return null;
     }
 
+    /**
+     * Obtiene los nombres de todos los tipos de usuario cargados.
+     *
+     * @return lista de nombres de tipos.
+     */
+    public List<String> getTiposNames() {
+        return loadedObjects.values().stream().map(TipoUsuario::getNombre).toList();
+    }
+
     /** @return tipo de usuario Visita. */
     public TipoUsuario getVisita() {
         return get("Visita");
