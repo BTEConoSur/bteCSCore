@@ -1,7 +1,11 @@
 package com.bteconosur.core.menu.config;
 
+import org.bukkit.Bukkit;
+
+import com.bteconosur.core.BTEConoSur;
 import com.bteconosur.core.config.Language;
 import com.bteconosur.core.config.LanguageHandler;
+import com.bteconosur.core.menu.ConfirmationMenu;
 import com.bteconosur.core.menu.Menu;
 import com.bteconosur.core.tab.TabManager;
 import com.bteconosur.core.util.MenuUtils;
@@ -117,15 +121,44 @@ public class PaisPrefixSelectMenu extends Menu {
         gui.addSlotAction(rows, 5, event -> {
             if (previousPais == null && newPais == null) return;
             if (previousPais != null && previousPais.equals(newPais)) return;
+            saveChanges(playerRegistry, playerMenu);
             event.getWhoClicked().closeInventory();
-            BTECSPlayer.setPaisPrefix(newPais);
-            BTECSPlayer = playerRegistry.merge(BTECSPlayer.getUuid());
-            PlayerLogger.info(BTECSPlayer, PlaceholderUtils.replaceMC(LanguageHandler.getText(language, "country-prefix.switched"), BTECSPlayer.getLanguage(), BTECSPlayer), (String) null);
-            if (!BTECSPlayer.equals(playerMenu)) PlayerLogger.info(playerMenu, PlaceholderUtils.replaceMC(LanguageHandler.getText(language, "country-prefix.set"), language, BTECSPlayer), (String) null);
-            TabManager.getInstance().setTabLine(BTECSPlayer);
         });
-        
+
+        gui.setCloseGuiAction(event -> {
+            if (!hasChanges()) return;
+            Bukkit.getScheduler().runTask(BTEConoSur.getInstance(), () -> {
+                if (!BTECSPlayer.getBukkitPlayer().isOnline() || !hasChanges()) return;
+                ConfirmationMenu confirmation = new ConfirmationMenu(
+                    LanguageHandler.getText(language, "gui-titles.config-save-confirm"),
+                    BTECSPlayer,
+                    confirmClick -> {
+                        saveChanges(playerRegistry, playerMenu);
+                        confirmClick.getWhoClicked().closeInventory();
+                    },
+                    cancelClick -> {
+                        newPais = previousPais;
+                        cancelClick.getWhoClicked().closeInventory();
+                    }
+                );
+                confirmation.open();
+            });
+        });
         return gui;
+    }
+
+    private boolean hasChanges() {
+        return previousPais == null ? newPais != null : !previousPais.equals(newPais);
+    }
+
+    private void saveChanges(PlayerRegistry playerRegistry, Player playerMenu) {
+        if (!hasChanges()) return;
+        BTECSPlayer.setPaisPrefix(newPais);
+        BTECSPlayer = playerRegistry.merge(BTECSPlayer.getUuid());
+        previousPais = newPais;
+        PlayerLogger.info(BTECSPlayer, PlaceholderUtils.replaceMC(LanguageHandler.getText(language, "country-prefix.switched"), BTECSPlayer.getLanguage(), BTECSPlayer), (String) null);
+        if (!BTECSPlayer.equals(playerMenu)) PlayerLogger.info(playerMenu, PlaceholderUtils.replaceMC(LanguageHandler.getText(language, "country-prefix.set"), language, BTECSPlayer), (String) null);
+        TabManager.getInstance().setTabLine(BTECSPlayer);
     }
 
     private void updateItems() {

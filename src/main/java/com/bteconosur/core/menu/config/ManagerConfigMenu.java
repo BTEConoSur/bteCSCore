@@ -3,8 +3,12 @@ package com.bteconosur.core.menu.config;
 import java.util.HashSet;
 import java.util.Set;
 
+import org.bukkit.Bukkit;
+
+import com.bteconosur.core.BTEConoSur;
 import com.bteconosur.core.config.Language;
 import com.bteconosur.core.config.LanguageHandler;
+import com.bteconosur.core.menu.ConfirmationMenu;
 import com.bteconosur.core.menu.Menu;
 import com.bteconosur.core.util.ConfigurationService;
 import com.bteconosur.core.util.MenuUtils;
@@ -55,12 +59,36 @@ public class ManagerConfigMenu extends Menu {
         
         gui.addSlotAction(rows, 5, event -> {
             if (selectedKeys.isEmpty()) return;
+            saveChanges();
             event.getWhoClicked().closeInventory();
-            ConfigurationService.save(btecsPlayer, selectedKeys);
-            PlayerLogger.info(btecsPlayer, LanguageHandler.getText(language, "config-updated"), (String) null);
         });
 
+        gui.setCloseGuiAction(event -> {
+            if (selectedKeys.isEmpty()) return;
+            Bukkit.getScheduler().runTask(BTEConoSur.getInstance(), () -> {
+                if (!btecsPlayer.getBukkitPlayer().isOnline() || selectedKeys.isEmpty()) return;
+                ConfirmationMenu confirmation = new ConfirmationMenu(
+                    LanguageHandler.getText(language, "gui-titles.config-save-confirm"),
+                    btecsPlayer,
+                    confirmClick -> {
+                        saveChanges();
+                        confirmClick.getWhoClicked().closeInventory();
+                    },
+                    cancelClick -> {
+                        selectedKeys.clear();
+                        cancelClick.getWhoClicked().closeInventory();
+                    }
+                );
+                confirmation.open();
+            });
+        });
         return gui;
+    }
+
+    private void saveChanges() {
+        ConfigurationService.save(btecsPlayer, new HashSet<>(selectedKeys));
+        selectedKeys.clear();
+        PlayerLogger.info(btecsPlayer, LanguageHandler.getText(language, "config-updated"), (String) null);
     }
 
     private void addSelectedKey(ConfigurationKey key) {

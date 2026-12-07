@@ -1210,6 +1210,7 @@ ds-embeds:
   warn: "Warn"
 # GUI
 gui-titles:
+  config-save-confirm: "¿Guardar cambios?"
   manager-config: "Configuración de manager"
   reviewer-config: "Configuración de reviewer"
   scoreboard-config: "Configuración del scoreboard"
