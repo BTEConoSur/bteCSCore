@@ -276,6 +276,8 @@ map:
   border-opacity: 0.8 # Opacidad del borde de los proyectos en el mapa. (0.0 - 1.0)
   fill-opacity: 0.3 # Opacidad del relleno de los proyectos en el mapa. (0.0 - 1.0)
   padding: 0.005
+  max-url-length: 8192 # Límite de caracteres de la URL de Mapbox Static Images.
+  simplify-tolerances: [0.5, 1.0, 2.0, 4.0, 8.0] # Tolerancias de simplificación en bloques, aplicadas en orden creciente.
   project:
     fill-color: "#5742DE" # Color del proyecto en el mapa.
     border-color: "#5742DE" # Color del borde del proyecto en el mapa.

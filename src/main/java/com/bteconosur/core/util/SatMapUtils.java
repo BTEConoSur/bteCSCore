@@ -6,12 +6,16 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.time.YearMonth;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Polygon;
+import org.locationtech.jts.simplify.TopologyPreservingSimplifier;
 
 import com.bteconosur.core.BTEConoSur;
 import com.bteconosur.core.config.ConfigHandler;
@@ -173,8 +177,11 @@ public class SatMapUtils {
             
             File contextFile = new File(redefineFolder, proyectoId + ".png");
             File defaultFile = new File(plugin.getDataFolder(), "images/projects/default_map.png");
+            String mapLink = createMapSatLink(oldPolygon, newPolygon, overlapping);
+            if (mapLink.isEmpty()) return null;
             @SuppressWarnings("deprecation")
-            URL mapUrl = new URL(createMapSatLink(oldPolygon, newPolygon, overlapping));
+            URL mapUrl = new URL(mapLink);
+            ConsoleLogger.debug("Longitud de URL de imagen de redefinición: " + mapLink.length());
             if (!checkMonthlyRequests()) {
                 Files.copy(defaultFile.toPath(), contextFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
                 return contextFile;
@@ -322,6 +329,19 @@ public class SatMapUtils {
         try {
             String link = config.getString("map-link");
             link = link.replace("%token%", secret.getString("mapbox-access-token"));
+            int urlLimit = config.getInt("map.max-url-length", 8192);
+            List<Double> tolerances = new ArrayList<>();
+            tolerances.add(0.0);
+            List<Double> configuredTolerances = config.getDoubleList("map.simplify-tolerances");
+            if (configuredTolerances.isEmpty()) {
+                configuredTolerances = List.of(0.5, 1.0, 2.0, 4.0, 8.0);
+            }
+            for (double tolerance : configuredTolerances) {
+                if (Double.isFinite(tolerance) && tolerance > 0.0 && !tolerances.contains(tolerance)) {
+                    tolerances.add(tolerance);
+                }
+            }
+            Collections.sort(tolerances);
 
             double padding = config.getDouble("map.padding");
             double[] bounds = computeGeoBounds(newPolygon, padding);
@@ -330,30 +350,50 @@ public class SatMapUtils {
             link = link.replace("%minLat%", String.valueOf(bounds[1]));
             link = link.replace("%maxLon%", String.valueOf(bounds[2]));
             link = link.replace("%maxLat%", String.valueOf(bounds[3]));
-            
-            String fullGeoJsonOverlay = "geojson(" + GeoJsonUtils.polygonToGeoJson(proyecto, 
-                config.getString("map.project.border-color").replace("#", "%23"), 
-                config.getString("map.project.fill-color").replace("#", "%23")) + ")"; 
-            fullGeoJsonOverlay += ",geojson(" + GeoJsonUtils.polygonToGeoJson(newPolygon, 
-                config.getString("map.redefine.border-color").replace("#", "%23"), 
-                config.getString("map.redefine.fill-color").replace("#", "%23")) + ")"; 
-            //String encodedProyecto = encodeForUri(proyectoGeoJson);
-            String borderColor = config.getString("map.others-projects.border-color").replace("#", "%23");
-            String fillColor = config.getString("map.others-projects.fill-color").replace("#", "%23");
-            if (otrosProyectos != null && !otrosProyectos.isEmpty()) {
-                StringBuilder otrosGeoJson = new StringBuilder();
-                for (Polygon p : otrosProyectos) {
-                    String otroGeoJson = GeoJsonUtils.polygonToGeoJson(p, fillColor, borderColor);
-                    //String encodedOtro = encodeForUri(otroGeoJson);
-                    otrosGeoJson.append(",geojson(").append(otroGeoJson).append(")");
+
+            for (double tolerance : tolerances) {
+                Polygon mapProyecto = simplifyForMap(proyecto, tolerance);
+                Polygon mapNewPolygon = simplifyForMap(newPolygon, tolerance);
+                String fullGeoJsonOverlay = "geojson(" + GeoJsonUtils.polygonToGeoJson(mapProyecto,
+                    config.getString("map.project.border-color").replace("#", "%23"),
+                    config.getString("map.project.fill-color").replace("#", "%23")) + ")";
+                fullGeoJsonOverlay += ",geojson(" + GeoJsonUtils.polygonToGeoJson(mapNewPolygon,
+                    config.getString("map.redefine.border-color").replace("#", "%23"),
+                    config.getString("map.redefine.fill-color").replace("#", "%23")) + ")";
+
+                String borderColor = config.getString("map.others-projects.border-color").replace("#", "%23");
+                String fillColor = config.getString("map.others-projects.fill-color").replace("#", "%23");
+                if (otrosProyectos != null && !otrosProyectos.isEmpty()) {
+                    StringBuilder otrosGeoJson = new StringBuilder();
+                    for (Polygon p : otrosProyectos) {
+                        Polygon mapPolygon = simplifyForMap(p, tolerance);
+                        String otroGeoJson = GeoJsonUtils.polygonToGeoJson(mapPolygon, fillColor, borderColor);
+                        otrosGeoJson.append(",geojson(").append(otroGeoJson).append(")");
+                    }
+                    fullGeoJsonOverlay += otrosGeoJson.toString();
                 }
-                fullGeoJsonOverlay += otrosGeoJson.toString();
+
+                String mapUrl = link.replace("%geojson%", fullGeoJsonOverlay);
+                if (mapUrl.length() <= urlLimit) {
+                    if (tolerance > 0.0) {
+                        ConsoleLogger.debug("Polígonos del mapa simplificados con tolerancia de " + tolerance + " bloques. URL de " + mapUrl.length() + " caracteres.");
+                    }
+                    return mapUrl;
+                }
             }
-            return link.replace("%geojson%", fullGeoJsonOverlay);
+
+            ConsoleLogger.error("No se pudo generar el mapa: La URL supera los " + urlLimit + " caracteres incluso tras simplificar los polígonos.");
+            return "";
         } catch (Exception e) {
             ConsoleLogger.error("Error al crear enlace del mapa (con otros proyectos): ", e );
             return "";
         }
+    }
+
+    private static Polygon simplifyForMap(Polygon polygon, double tolerance) {
+        if (tolerance == 0.0) return polygon;
+        Polygon simplified = (Polygon) TopologyPreservingSimplifier.simplify(polygon, tolerance);
+        return simplified.isEmpty() ? polygon : simplified;
     }
 
     public static String getGMapsLink(double lon, double lat) {
