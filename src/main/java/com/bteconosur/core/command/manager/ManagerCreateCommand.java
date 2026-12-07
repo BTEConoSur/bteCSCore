@@ -18,7 +18,7 @@ import com.bteconosur.db.registry.PlayerRegistry;
 public class ManagerCreateCommand extends BaseCommand {
 
      public ManagerCreateCommand() {
-        super("create", "[nombre]", "btecs.command.project.create", CommandMode.PLAYER_ONLY);
+        super("create", "[nombre]", "btecs.command.manager", CommandMode.PLAYER_ONLY);
         this.addSubcommand(new GenericHelpCommand(this));
     }
 

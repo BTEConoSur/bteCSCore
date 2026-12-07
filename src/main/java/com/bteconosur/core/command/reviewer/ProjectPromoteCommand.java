@@ -112,7 +112,7 @@ public class ProjectPromoteCommand extends BaseCommand {
     @Override
     protected boolean customPermissionCheck(CommandSender sender) {
         if (!(sender instanceof org.bukkit.entity.Player player)) return true;
-        Player commandPlayer = PlayerRegistry.getInstance().get(((org.bukkit.entity.Player) sender).getUniqueId());
+        Player commandPlayer = PlayerRegistry.getInstance().get((player).getUniqueId());
         return PermissionManager.getInstance().isReviewer(commandPlayer);
     }
 
