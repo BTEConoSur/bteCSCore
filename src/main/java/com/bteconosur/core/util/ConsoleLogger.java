@@ -78,7 +78,9 @@ public class ConsoleLogger {
      */
     public static void warn(String message) {
         logger.warn(miniMessage.deserialize(LanguageHandler.getText("prefix") + " " + LanguageHandler.getText("warn-prefix") + message));
-        DiscordLogger.staffConsoleLog(LanguageHandler.getText("ds-warn-log").replace("%message%", message));
+        if (shouldNotifyDiscord(message)) {
+            DiscordLogger.staffConsoleLog(LanguageHandler.getText("ds-warn-log").replace("%message%", message));
+        }
     }
 
     /**
@@ -90,7 +92,9 @@ public class ConsoleLogger {
     public static void warn(String message, Object object) {
         String json = formatObjectForLog(object);
         logger.warn(miniMessage.deserialize(LanguageHandler.getText("prefix") + " " + LanguageHandler.getText("warn-prefix") + message + "\n" + json));
-        DiscordLogger.staffConsoleLog(LanguageHandler.getText("ds-warn-log").replace("%message%", message + "\n" + json));
+        if (shouldNotifyDiscord(message)) {
+            DiscordLogger.staffConsoleLog(LanguageHandler.getText("ds-warn-log").replace("%message%", message + "\n" + json));
+        }
     }
 
     /**
@@ -100,8 +104,10 @@ public class ConsoleLogger {
      */
     public static void error(String message) {
         logger.error(miniMessage.deserialize(LanguageHandler.getText("prefix") + " " + LanguageHandler.getText("error-prefix") + message));
-        DiscordLogger.staffConsoleLog(LanguageHandler.getText("ds-error-log").replace("%message%", message));
-        DiscordLogger.notifyDevs(message);
+        if (shouldNotifyDiscord(message)) {
+            DiscordLogger.staffConsoleLog(LanguageHandler.getText("ds-error-log").replace("%message%", message));
+            DiscordLogger.notifyDevs(message);
+        }
     }
 
     /**
@@ -113,8 +119,10 @@ public class ConsoleLogger {
     public static void error(String message, Object object) {
         String json = formatObjectForLog(object);
         logger.error(miniMessage.deserialize(LanguageHandler.getText("prefix") + " " + LanguageHandler.getText("error-prefix") + message + "\n" + json));
-        DiscordLogger.staffConsoleLog(LanguageHandler.getText("ds-error-log").replace("%message%", message + "\n" + json));
-        DiscordLogger.notifyDevs(message);
+        if (shouldNotifyDiscord(message)) {
+            DiscordLogger.staffConsoleLog(LanguageHandler.getText("ds-error-log").replace("%message%", message + "\n" + json));
+            DiscordLogger.notifyDevs(message);
+        }
     }
 
     /**
@@ -128,8 +136,10 @@ public class ConsoleLogger {
         String json = JsonUtils.toJson(object);
         String errorInfo = getCompactStackTrace(throwable);
         logger.error(miniMessage.deserialize(LanguageHandler.getText("prefix") + " " + LanguageHandler.getText("error-prefix") + message + "\n" + json + "\n" + errorInfo));
-        DiscordLogger.staffConsoleLog(LanguageHandler.getText("ds-error-log").replace("%message%", message + "\n" + json));
-        DiscordLogger.notifyDevs(errorInfo);
+        if (shouldNotifyDiscord(message)) {
+            DiscordLogger.staffConsoleLog(LanguageHandler.getText("ds-error-log").replace("%message%", message + "\n" + json));
+            DiscordLogger.notifyDevs(errorInfo);
+        }
         saveStackTraceToFile(message, throwable);
     }
 
@@ -142,10 +152,18 @@ public class ConsoleLogger {
     public static void error(String message, Throwable throwable) {
         String errorInfo = getCompactStackTrace(throwable);
         logger.error(miniMessage.deserialize(LanguageHandler.getText("prefix") + " " + LanguageHandler.getText("error-prefix") + message + "\n" + errorInfo));
-        DiscordLogger.staffConsoleLog(LanguageHandler.getText("ds-error-log").replace("%message%", message));
-        DiscordLogger.notifyDevs(errorInfo);
+        if (shouldNotifyDiscord(message)) {
+            DiscordLogger.staffConsoleLog(LanguageHandler.getText("ds-error-log").replace("%message%", message));
+            DiscordLogger.notifyDevs(errorInfo);
+        }
         saveStackTraceToFile(message, throwable);
     }   
+
+    private static boolean shouldNotifyDiscord(String message) {
+        String discordError = LanguageHandler.getText("ds-error.not-jda");
+        int separator = discordError.indexOf(':');
+        return separator < 0 || !message.startsWith(discordError.substring(0, separator + 1));
+    }
 
     private static String getCompactStackTrace(Throwable throwable) {
         StringBuilder sb = new StringBuilder();
