@@ -1331,7 +1331,7 @@ ds-help:
 ds-embeds:
   progreso:
     miembros:
-      title: "Estadísticas de jugadores registrados."
+      title: "Estadísticas de jugadores registrados"
       fields:    
         total-jugadores: "Total de jugadores"
         jugadores-argentina: "Argentina"
@@ -1342,10 +1342,22 @@ ds-embeds:
         jugadores-bolivia: "Bolivia"
         jugadores-internacional: "Internacional"
     global:
-      title: "Estadísticas globales de proyectos."
+      title: "Estadísticas globales de proyectos"
       fields:
         total-proyectos: "Total de proyectos"
-        area-construida: "Área construida"
+        area-construida: "Área completada"
+        area-en-progreso: "Área en progreso"
+        completados: "Completados"
+        activos: "Activos"
+        editando: "En edición"
+        abandonados: "Abandonados"
+        en-revision: "En revisión"
+    pais:
+      title: "Progreso de %pais.nombrePublico%"
+      fields:
+        jugadores: "Jugadores"
+        total-proyectos: "Total de proyectos"
+        area-construida: "Área completada"
         area-en-progreso: "Área en progreso"
         completados: "Completados"
         activos: "Activos"

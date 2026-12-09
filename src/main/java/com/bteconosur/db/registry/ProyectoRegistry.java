@@ -430,12 +430,70 @@ public class ProyectoRegistry extends Registry<String, Proyecto> {
     }
 
     /**
+     * Obtiene un mapa con la cantidad de proyectos por estado para un país específico.
+     *
+     * @param pais país objetivo.
+     * @return mapa de conteos por estado.
+     */
+    public Map<Estado, Integer> getEstadosCount(Pais pais) {
+        Map<Estado, Integer> counts = new ConcurrentHashMap<>();
+        for (Estado estado : Estado.values()) {
+            counts.put(estado, 0);
+        }
+        for (Proyecto proyecto : loadedObjects.values()) {
+            if (proyecto.getDivision() == null || proyecto.getDivision().getPais() == null) continue;
+            if (!proyecto.getDivision().getPais().equals(pais)) continue;
+            counts.put(proyecto.getEstado(), counts.get(proyecto.getEstado()) + 1);
+        }
+        return counts;
+    }
+
+    /**
+     * Obtiene un mapa con la cantidad de proyectos por estado para una división específica.
+     *
+     * @param division división objetivo.
+     * @return mapa de conteos por estado.
+     */
+    public Map<Estado, Integer> getEstadosCount(Division division) {
+        Map<Estado, Integer> counts = new ConcurrentHashMap<>();
+        for (Estado estado : Estado.values()) {
+            counts.put(estado, 0);
+        }
+        for (Proyecto proyecto : loadedObjects.values()) {
+            if (proyecto.getDivision() == null) continue;
+            if (!proyecto.getDivision().equals(division)) continue;
+            counts.put(proyecto.getEstado(), counts.get(proyecto.getEstado()) + 1);
+        }
+        return counts;
+    }
+
+    /**
      * Cuenta todos los proyectos cargados.
      *
      * @return cantidad de proyectos cargados.
      */
     public int getTotalCount() {
         return loadedObjects.size();
+    }
+
+    /**
+     * Cuenta todos los proyectos cargados en un país específico.
+     *
+     * @param pais país objetivo.
+     * @return cantidad de proyectos en el país.
+     */
+    public int getTotalCount(Pais pais) {
+        return getByPais(pais).size();
+    }
+
+    /**
+     * Cuenta todos los proyectos cargados en una división específica.
+     *
+     * @param division división objetivo.
+     * @return cantidad de proyectos en la división.
+     */
+    public int getTotalCount(Division division) {
+        return getByDivision(division).size();
     }
 
     /**

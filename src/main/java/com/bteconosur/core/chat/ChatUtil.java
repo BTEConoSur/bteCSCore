@@ -2,10 +2,12 @@ package com.bteconosur.core.chat;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.EnumMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -609,6 +611,47 @@ public class ChatUtil {
             .addField(LanguageHandler.getText(language, path + "editando"), String.valueOf(editando), true)
             .addField(LanguageHandler.getText(language, path + "abandonados"), String.valueOf(abandonados), true)
             .addField(LanguageHandler.getText(language, path + "en-revision"), String.valueOf(enRevision), true);
+        return eb.build();
+    }
+
+    public static MessageEmbed getDsProgesoPais(Language language, Pais pais) {
+        String author = LanguageHandler.getText(language, "ds-embeds.author");
+        String iconUrl = config.getString("cono-sur-logo");
+        String title = LanguageHandler.replaceDS("ds-embeds.progreso.pais.title", language, pais);
+        EmbedBuilder eb = new EmbedBuilder().setTitle(title).setAuthor(author, null, iconUrl).setColor(embedColors.getInt("ds-embeds.progreso.pais"));
+        ProyectoRegistry pr = ProyectoRegistry.getInstance();
+        String path = "ds-embeds.progreso.pais.fields.";
+
+        Map<Estado, Integer> counts = pr.getEstadosCount(pais);
+        int playersCount = PlayerRegistry.getInstance().getPaisCount(pais);
+        int totalProyectos = pr.getTotalCount(pais);
+        int activos = counts.getOrDefault(Estado.ACTIVO, 0);
+        int completados = counts.getOrDefault(Estado.COMPLETADO, 0);
+        int editando = counts.getOrDefault(Estado.EDITANDO, 0);
+        int abandonados = counts.getOrDefault(Estado.ABANDONADO, 0);
+        int enRevision = counts.getOrDefault(Estado.EN_CREACION, 0) + counts.getOrDefault(Estado.EN_FINALIZACION, 0)
+            + counts.getOrDefault(Estado.EN_FINALIZACION_EDICION, 0) + counts.getOrDefault(Estado.REDEFINIENDO, 0);
+        double totalArea = data.getDouble("tamaños.total." +  pais.getNombre());
+        double totalConstruida = data.getDouble("tamaños.construido." +  pais.getNombre()) / 1000000.0;
+        double porcentajeConstruido = totalArea > 0 ? (totalConstruida / totalArea) * 100 : 0;
+        double totalEnProgreso = data.getDouble("tamaños.en-progreso." +  pais.getNombre()) / 1000000.0;
+        double porcentajeEnProgreso = totalArea > 0 ? (totalEnProgreso / totalArea) * 100 : 0;
+        String porcentajeConstruidoFmt = String.format(Locale.ROOT, "%.6f%%", porcentajeConstruido);
+        String porcentajeEnProgresoFmt = String.format(Locale.ROOT, "%.6f%%", porcentajeEnProgreso);
+        eb.addField(LanguageHandler.getText(language, path + "total-proyectos"), String.valueOf(totalProyectos), true)
+            .addField(LanguageHandler.getText(language, path + "jugadores"), String.valueOf(playersCount), true)
+            .addBlankField(true)
+            .addField(LanguageHandler.getText(language, path + "completados"), String.valueOf(completados), true)
+            .addField(LanguageHandler.getText(language, path + "area-construida"), String.format(Locale.ROOT, "%.6f", totalConstruida) + "km2 - " + porcentajeConstruidoFmt, true)
+            .addBlankField(true)
+            .addField(LanguageHandler.getText(language, path + "activos"), String.valueOf(activos), true)
+            .addField(LanguageHandler.getText(language, path + "area-en-progreso"), String.format(Locale.ROOT, "%.6f", totalEnProgreso) + "km2 - " + porcentajeEnProgresoFmt, true)
+            .addBlankField(true)
+            .addField(LanguageHandler.getText(language, path + "editando"), String.valueOf(editando), true)
+            .addField(LanguageHandler.getText(language, path + "abandonados"), String.valueOf(abandonados), true)
+            .addBlankField(true)
+            .addField(LanguageHandler.getText(language, path + "en-revision"), String.valueOf(enRevision), true)
+            .setImage("attachment://map.png");
         return eb.build();
     }
 
