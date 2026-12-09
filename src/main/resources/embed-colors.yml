@@ -61,3 +61,6 @@ ds-embeds:
   project-redefine-requested: 0xfe9a37
   warn: 0xf2cc0d
   error: 0xed4245
+  progreso:
+    global: 0xffbc42
+    miembros: 0xd81159

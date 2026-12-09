@@ -6,3 +6,8 @@ authors: [PGTech]
 description: Plugin para el servidor de Cono Sur
 prefix: 'BTEConoSur'
 depend: [Multiverse-Core, LuckPerms, WorldEdit, HeadDatabase, WorldGuard, BTEConoSurLibs, PlaceholderAPI, TAB, Essentials]
+
+permissions:
+  btecs.command.btecs.tamanospaises:
+    description: Allows recalculating the configured country areas.
+    default: op

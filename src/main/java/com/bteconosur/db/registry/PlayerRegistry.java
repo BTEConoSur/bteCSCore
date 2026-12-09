@@ -3,6 +3,7 @@ package com.bteconosur.db.registry;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
@@ -236,6 +237,28 @@ public class PlayerRegistry extends Registry<UUID, Player> {
      */
     public int getOnlinePlayersCount() {
         return Bukkit.getOnlinePlayers().size();
+    }
+
+    /**
+     * Obtiene la cantidad total de jugadores cargados.
+     *
+     * @return cantidad de jugadores cargados.
+     */
+    public int getTotalCount() {
+        return loadedObjects.size();
+    }
+
+    /**
+     * Obtiene la cantidad de jugadores cargados con el país prefix indicado.
+     *
+     * @param pais país de referencia, o null para jugadores sin país.
+     * @return cantidad de jugadores con dicho país.
+     */
+    public int getPaisCount(Pais pais) {
+        return (int) loadedObjects.values()
+                .stream()
+                .filter(player -> Objects.equals(player.getPaisPrefix(), pais))
+                .count();
     }
 
     /**

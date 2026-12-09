@@ -42,6 +42,8 @@ public class DsCommandManager {
         DsHelpDiscordCommand.addHelpCommand(new DsOnlineCommand());
         addCommand(new DsIpCommand());
         DsHelpDiscordCommand.addHelpCommand(new DsIpCommand());
+        addCommand(new DsProgresoCommand());
+        DsHelpDiscordCommand.addHelpCommand(new DsProgresoCommand());
 
         addCommand(new DsContextDeleteChatCommand());
         addCommand(new DsContextPlayerCommand());

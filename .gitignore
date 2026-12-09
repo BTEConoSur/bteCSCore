@@ -121,4 +121,4 @@ run/
 # Ignore Gradle build output directory
 build
 
-
+*.md

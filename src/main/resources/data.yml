@@ -1,3 +1,33 @@
 # MapBox
 mapbox-requests: 0 # Número de requests realizados a MapBox en el mes.
 mapbox-requests-month: "" # Mes en formato AAAA-MM del último reseteo de requests a MapBox.
+
+# Minecraft
+tamaños: 
+  total: # Tamaños de los páises según la suma de todas las divisiones de país.
+    argentina: 0
+    chile: 0
+    uruguay: 0
+    paraguay: 0
+    peru: 0
+    bolivia: 0
+    antartida: 0
+    total: 0
+  construido:
+    argentina: 0
+    chile: 0
+    uruguay: 0
+    paraguay: 0
+    peru: 0
+    bolivia: 0
+    antartida: 0
+    total: 0
+  en-progreso: 
+    argentina: 0
+    chile: 0
+    uruguay: 0
+    paraguay: 0
+    peru: 0
+    bolivia: 0
+    antartida: 0
+    total: 0

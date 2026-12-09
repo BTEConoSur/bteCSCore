@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -30,6 +32,7 @@ import com.bteconosur.db.registry.PaisRegistry;
 import com.bteconosur.db.registry.PlayerRegistry;
 import com.bteconosur.db.registry.ProyectoRegistry;
 import com.bteconosur.db.registry.TipoUsuarioRegistry;
+import com.bteconosur.db.util.Estado;
 import com.bteconosur.db.util.PlaceholderUtils;
 import com.bteconosur.discord.command.DsCommand;
 import com.bteconosur.discord.command.DsHelpDiscordCommand;
@@ -50,6 +53,7 @@ public class ChatUtil {
 
     private final static YamlConfiguration embedColors = ConfigHandler.getInstance().getEmbedColors();
     private final static YamlConfiguration config = ConfigHandler.getInstance().getConfig();
+    private final static YamlConfiguration data = ConfigHandler.getInstance().getData();
 
     public static boolean hasBannedChars(String message) {
         if (!config.getBoolean("enable-banned-chars")) return true;
@@ -544,6 +548,67 @@ public class ChatUtil {
         eb.addField(LanguageHandler.getText(language, "ds-embeds.player-info.fields.discord"), discordUser.getAsMention(), true);
         eb.setColor(embedColors.getInt("ds-embeds.player-info"));
         eb.setFooter(LanguageHandler.getText(language,"ds-embeds.player-info.footer-no-link").replace("%discordId%", discordUser.getId()));
+        return eb.build();
+    }
+
+    public static MessageEmbed getDsProgresoMiembros(Language language) {
+        String author = LanguageHandler.getText(language, "ds-embeds.author");
+        String iconUrl = config.getString("cono-sur-logo");
+        String title = LanguageHandler.getText(language, "ds-embeds.progreso.miembros.title");
+        EmbedBuilder eb = new EmbedBuilder().setTitle(title).setAuthor(author, null, iconUrl).setColor(embedColors.getInt("ds-embeds.progreso.miembros"));
+        String path = "ds-embeds.progreso.miembros.fields.";
+        PlayerRegistry playerRegistry = PlayerRegistry.getInstance();
+        PaisRegistry paisRegistry = PaisRegistry.getInstance();
+
+        int totalJugadores = playerRegistry.getTotalCount();
+        int argJugadores = playerRegistry.getPaisCount(paisRegistry.getArgentina());
+        int chiJugadores = playerRegistry.getPaisCount(paisRegistry.getChile());
+        int uruJugadores = playerRegistry.getPaisCount(paisRegistry.getUruguay());
+        int parJugadores = playerRegistry.getPaisCount(paisRegistry.getParaguay());
+        int perJugadores = playerRegistry.getPaisCount(paisRegistry.getPeru());
+        int bolJugadores = playerRegistry.getPaisCount(paisRegistry.getBolivia());
+        int intJugadores = playerRegistry.getPaisCount(null);
+        eb.addField(LanguageHandler.getText(language, path + "total-jugadores"), String.valueOf(totalJugadores), false)
+            .addField(LanguageHandler.getText(language, path + "jugadores-argentina"), String.valueOf(argJugadores), true)
+            .addField(LanguageHandler.getText(language, path + "jugadores-chile"), String.valueOf(chiJugadores), true)
+            .addField(LanguageHandler.getText(language, path + "jugadores-uruguay"), String.valueOf(uruJugadores), true)
+            .addField(LanguageHandler.getText(language, path + "jugadores-paraguay"), String.valueOf(parJugadores), true)
+            .addField(LanguageHandler.getText(language, path + "jugadores-peru"), String.valueOf(perJugadores), true)
+            .addField(LanguageHandler.getText(language, path + "jugadores-bolivia"), String.valueOf(bolJugadores), true)
+            .addField(LanguageHandler.getText(language, path + "jugadores-internacional"), String.valueOf(intJugadores), true);
+        return eb.build();
+    }
+
+    public static MessageEmbed getDsProgesoGlobal(Language language) {
+        String author = LanguageHandler.getText(language, "ds-embeds.author");
+        String iconUrl = config.getString("cono-sur-logo");
+        String title = LanguageHandler.getText(language, "ds-embeds.progreso.global.title");
+        EmbedBuilder eb = new EmbedBuilder().setTitle(title).setAuthor(author, null, iconUrl).setColor(embedColors.getInt("ds-embeds.progreso.global"));
+        ProyectoRegistry pr = ProyectoRegistry.getInstance();
+        String path = "ds-embeds.progreso.global.fields.";
+
+        int totalProyectos = pr.getTotalCount();
+        Map<Estado, Integer> counts = pr.getEstadosCount();
+        int activos = counts.get(Estado.ACTIVO);
+        int completados = counts.get(Estado.COMPLETADO);
+        int editando = counts.get(Estado.EDITANDO);
+        int abandonados = counts.get(Estado.ABANDONADO);
+        int enRevision = counts.get(Estado.EN_CREACION) + counts.get(Estado.EN_FINALIZACION) + counts.get(Estado.EN_FINALIZACION_EDICION) + counts.get(Estado.REDEFINIENDO);
+        double totalArea = data.getDouble("tamaños.total.total");
+        double totalConstruida = data.getDouble("tamaños.construido.total");
+        double porcentajeConstruido = totalArea > 0 ? (totalConstruida / totalArea) * 100 : 0;
+        double totalEnProgreso = data.getDouble("tamaños.en-progreso.total");
+        double porcentajeEnProgreso = totalArea > 0 ? (totalEnProgreso / totalArea) * 100 : 0;
+        String porcentajeConstruidoFmt = String.format(Locale.ROOT, "%.6f%%", porcentajeConstruido);
+        String porcentajeEnProgresoFmt = String.format(Locale.ROOT, "%.6f%%", porcentajeEnProgreso);
+        eb.addField(LanguageHandler.getText(language, path + "total-proyectos"), String.valueOf(totalProyectos), true)
+            .addField(LanguageHandler.getText(language, path + "area-construida"), String.valueOf(totalConstruida) + "km2 - " + porcentajeConstruidoFmt, true)
+            .addField(LanguageHandler.getText(language, path + "area-en-progreso"), String.valueOf(totalEnProgreso) + "km2 - " + porcentajeEnProgresoFmt, true)
+            .addField(LanguageHandler.getText(language, path + "completados"), String.valueOf(completados), true)
+            .addField(LanguageHandler.getText(language, path + "activos"), String.valueOf(activos), true)
+            .addField(LanguageHandler.getText(language, path + "editando"), String.valueOf(editando), true)
+            .addField(LanguageHandler.getText(language, path + "abandonados"), String.valueOf(abandonados), true)
+            .addField(LanguageHandler.getText(language, path + "en-revision"), String.valueOf(enRevision), true);
         return eb.build();
     }
 

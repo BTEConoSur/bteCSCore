@@ -414,6 +414,31 @@ public class ProyectoRegistry extends Registry<String, Proyecto> {
     }
 
     /**
+     * Obtiene un mapa con la cantidad de proyectos por estado.
+     *
+     * @return mapa de conteos por estado.
+     */
+    public Map<Estado, Integer> getEstadosCount() {
+        Map<Estado, Integer> counts = new ConcurrentHashMap<>();
+        for (Estado estado : Estado.values()) {
+            counts.put(estado, 0);
+        }
+        for (Proyecto proyecto : loadedObjects.values()) {
+            counts.put(proyecto.getEstado(), counts.get(proyecto.getEstado()) + 1);
+        }
+        return counts;
+    }
+
+    /**
+     * Cuenta todos los proyectos cargados.
+     *
+     * @return cantidad de proyectos cargados.
+     */
+    public int getTotalCount() {
+        return loadedObjects.size();
+    }
+
+    /**
      * Obtiene proyectos que se superponen con un polígono dado.
      *
      * @param proyectoId id del proyecto de referencia.

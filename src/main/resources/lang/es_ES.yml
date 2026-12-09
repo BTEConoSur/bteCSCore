@@ -66,7 +66,14 @@ error-prefix: "<dark_red>[ERROR]</dark_red> <red>"
 
 btecs-reload-success: "<green>Plugin recargado correctamente.</green>"
 btecs-sync-proyectos-init: "<yellow>Sincronizando proyectos con WorldGuard...</yellow>"
-btecs-sync-proyectos-success: "<green>Proyectos sincronizados correctamente con WorldGuard.</green>"
+btecs-sync-proyectos-success: "<green>Proyectos sincronizados correctamente con WorldGuard.<stop/green>"
+btecs-size.country-updated: "<green>Superficie de <yellow>%pais%</yellow>: <yellow>%area% km²</yellow></green>"
+btecs-size.no-geometry: "<gold>No se guardaron los tamaños: falta geometría de la región <yellow>%region%</yellow> de <yellow>%pais%</yellow>.</gold>"
+btecs-size.union-error: "<gold>No se guardaron los tamaños: no se pudo calcular el área unificada de los proyectos.</gold>"
+btecs-size.built-updated: "<green>Superficie construida (proyectos completados, sin contar superposiciones): <yellow>%area% km²</yellow></green>"
+btecs-size.progress-updated: "<green>Superficie en progreso (proyectos no completados, sin contar superposiciones): <yellow>%area% km²</yellow></green>"
+btecs-size.skipped: "<gold>No se pudieron arreglar y se saltearon estos proyectos del cálculo: <yellow>%proyectos%</yellow>.</gold>"
+btecs-size.no-countries: "<red>No se encontraron países cargados para calcular sus superficies.</red>"
 btecs-sync-tourstops-init: "<yellow>Sincronizando paradas de tour con WorldGuard...</yellow>"
 btecs-sync-tourstops-success: "<green>Paradas de tour sincronizadas correctamente con WorldGuard.</green>"
 
@@ -128,6 +135,7 @@ ds-error:
   context-message-command-not-found: "Error de Discord: No se encontró el comando de contexto de mensaje %command%."
   context-user-command-not-found: "Error de Discord: No se encontró el comando de contexto de usuario %command%."
   not-jda: "Error de Discord: Acción salteada. El bot de Discord no está iniciado."
+  member-count: "Error de Discord: No se pudo obtener la cantidad de miembros. Verificá que el intent de miembros esté habilitado."
   invalid-channel-id: "Error de Discord: ID de canal inválido."
   invalid-user-id: "Error de Discord: ID de usuario inválido."
   invalid-user: "Error de Discord: Usuario inválido."
@@ -1305,7 +1313,44 @@ ds-help:
       ip:
         usage: "/ip"
         description: "Muestra la dirección IP del servidor."
+      progreso:
+        description: "Muestra estadísticas de progreso del servidor, país o división."
+        global:
+          usage: "/progreso global"
+          description: "Muestra estadísticas globales de proyectos."
+        miembros:
+          usage: "/progreso miembros"
+          description: "Muestra estadísticas de jugadores del servidor."
+        pais:
+          usage: "/progreso pais <nombre_pais>"
+          description: "Muestra el progreso y estadísticas del país especificado."
+        division:
+          usage: "/progreso division <nombre_division>"
+          description: "Muestra el progreso de la división especificada."
 ds-embeds:
+  progreso:
+    miembros:
+      title: "Estadísticas de jugadores registrados."
+      fields:    
+        total-jugadores: "Total de jugadores"
+        jugadores-argentina: "Argentina"
+        jugadores-chile: "Chile"
+        jugadores-uruguay: "Uruguay"
+        jugadores-paraguay: "Paraguay"
+        jugadores-peru: "Perú"
+        jugadores-bolivia: "Bolivia"
+        jugadores-internacional: "Internacional"
+    global:
+      title: "Estadísticas globales de proyectos."
+      fields:
+        total-proyectos: "Total de proyectos"
+        area-construida: "Área construida"
+        area-en-progreso: "Área en progreso"
+        completados: "Completados"
+        activos: "Activos"
+        editando: "En edición"
+        abandonados: "Abandonados"
+        en-revision: "En revisión"
   project-list:
     title: "Lista de proyectos de %player.nombre%"
     no-projects: "No hay proyectos para mostrar."

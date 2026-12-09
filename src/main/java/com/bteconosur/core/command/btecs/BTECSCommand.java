@@ -18,6 +18,7 @@ public class BTECSCommand extends BaseCommand {
         super("btecs", null, "btecs.command.btecs", CommandMode.BOTH);
         this.addSubcommand(new BTECSReloadCommand());
         this.addSubcommand(new BTECSTestCommand());
+        this.addSubcommand(new BTECSCountrySizesCommand());
         this.addSubcommand(new BTECSCheckSyncProyectos());
         this.addSubcommand(new BTECSCheckSyncTourStops());
         this.addSubcommand(new BTECSSyncWeb());
