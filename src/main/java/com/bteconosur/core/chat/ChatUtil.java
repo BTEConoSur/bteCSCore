@@ -595,15 +595,15 @@ public class ChatUtil {
         int abandonados = counts.get(Estado.ABANDONADO);
         int enRevision = counts.get(Estado.EN_CREACION) + counts.get(Estado.EN_FINALIZACION) + counts.get(Estado.EN_FINALIZACION_EDICION) + counts.get(Estado.REDEFINIENDO);
         double totalArea = data.getDouble("tamaños.total.total");
-        double totalConstruida = data.getDouble("tamaños.construido.total");
+        double totalConstruida = data.getDouble("tamaños.construido.total") / 1000000.0;
         double porcentajeConstruido = totalArea > 0 ? (totalConstruida / totalArea) * 100 : 0;
-        double totalEnProgreso = data.getDouble("tamaños.en-progreso.total");
+        double totalEnProgreso = data.getDouble("tamaños.en-progreso.total") / 1000000.0;
         double porcentajeEnProgreso = totalArea > 0 ? (totalEnProgreso / totalArea) * 100 : 0;
         String porcentajeConstruidoFmt = String.format(Locale.ROOT, "%.6f%%", porcentajeConstruido);
         String porcentajeEnProgresoFmt = String.format(Locale.ROOT, "%.6f%%", porcentajeEnProgreso);
         eb.addField(LanguageHandler.getText(language, path + "total-proyectos"), String.valueOf(totalProyectos), true)
-            .addField(LanguageHandler.getText(language, path + "area-construida"), String.valueOf(totalConstruida) + "km2 - " + porcentajeConstruidoFmt, true)
-            .addField(LanguageHandler.getText(language, path + "area-en-progreso"), String.valueOf(totalEnProgreso) + "km2 - " + porcentajeEnProgresoFmt, true)
+            .addField(LanguageHandler.getText(language, path + "area-construida"), String.format(Locale.ROOT, "%.6f", totalConstruida) + "km2 - " + porcentajeConstruidoFmt, true)
+            .addField(LanguageHandler.getText(language, path + "area-en-progreso"), String.format(Locale.ROOT, "%.6f", totalEnProgreso) + "km2 - " + porcentajeEnProgresoFmt, true)
             .addField(LanguageHandler.getText(language, path + "completados"), String.valueOf(completados), true)
             .addField(LanguageHandler.getText(language, path + "activos"), String.valueOf(activos), true)
             .addField(LanguageHandler.getText(language, path + "editando"), String.valueOf(editando), true)

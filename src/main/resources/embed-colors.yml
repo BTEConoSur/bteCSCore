@@ -62,5 +62,7 @@ ds-embeds:
   warn: 0xf2cc0d
   error: 0xed4245
   progreso:
-    global: 0xffbc42
-    miembros: 0xd81159
+    global: 0x03045E
+    miembros: 0x0077B6
+    pais: 0x00b4d8
+    division: 0x90e0ef

@@ -73,6 +73,7 @@ btecs-size.union-error: "<gold>No se guardaron los tamaños: no se pudo calcular
 btecs-size.built-updated: "<green>Superficie construida (proyectos completados, sin contar superposiciones): <yellow>%area% km²</yellow></green>"
 btecs-size.progress-updated: "<green>Superficie en progreso (proyectos no completados, sin contar superposiciones): <yellow>%area% km²</yellow></green>"
 btecs-size.skipped: "<gold>No se pudieron arreglar y se saltearon estos proyectos del cálculo: <yellow>%proyectos%</yellow>.</gold>"
+btecs-size.projects-without-country: "<gold>Se omitieron del cálculo por país estos proyectos sin país asociado: <yellow>%proyectos%</yellow>.</gold>"
 btecs-size.no-countries: "<red>No se encontraron países cargados para calcular sus superficies.</red>"
 btecs-sync-tourstops-init: "<yellow>Sincronizando paradas de tour con WorldGuard...</yellow>"
 btecs-sync-tourstops-success: "<green>Paradas de tour sincronizadas correctamente con WorldGuard.</green>"

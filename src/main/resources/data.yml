@@ -4,7 +4,7 @@ mapbox-requests-month: "" # Mes en formato AAAA-MM del último reseteo de reques
 
 # Minecraft
 tamaños: 
-  total: # Tamaños de los páises según la suma de todas las divisiones de país.
+  total: # Superficie de cada país en km², sumando sus regiones.
     argentina: 0
     chile: 0
     uruguay: 0
@@ -13,7 +13,7 @@ tamaños:
     bolivia: 0
     antartida: 0
     total: 0
-  construido:
+  construido: # Superficies de proyectos en m² enteros.
     argentina: 0
     chile: 0
     uruguay: 0
@@ -22,7 +22,7 @@ tamaños:
     bolivia: 0
     antartida: 0
     total: 0
-  en-progreso: 
+  en-progreso: # Superficies de proyectos en m² enteros.
     argentina: 0
     chile: 0
     uruguay: 0

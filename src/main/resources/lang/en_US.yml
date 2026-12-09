@@ -61,6 +61,7 @@ btecs-size.union-error: "<gold>Country areas were not saved: the projects' union
 btecs-size.built-updated: "<green>Built area (completed projects, overlaps excluded): <yellow>%area% km²</yellow> saved to data.yml.</green>"
 btecs-size.progress-updated: "<green>In-progress area (non-completed projects, overlaps excluded): <yellow>%area% km²</yellow> saved to data.yml.</green>"
 btecs-size.skipped: "<gold>These projects could not be fixed and were skipped from the calculation: <yellow>%proyectos%</yellow>.</gold>"
+btecs-size.projects-without-country: "<gold>These projects without an assigned country were excluded from per-country calculations: <yellow>%proyectos%</yellow>.</gold>"
 btecs-size.no-countries: "<red>No loaded countries were found to calculate areas.</red>"
 delete-playerdata-usage: "Use: /%comando% <uuid>"
 delete-playerdata-invalid-uuid: "Invalid UUID: <yellow>%uuid%</yellow>."
