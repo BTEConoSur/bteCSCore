@@ -52,6 +52,13 @@ ds-notifications:
     project-name-updated: 0x00b0f4
     project-description-updated: 0x00b0f4
 ds-help: 0x00b0f4
+ds-progreso:
+  global: 0x03045E
+  miembros: 0x0077B6
+  pais: 0x00b4d8
+  division:
+    search: 0x90e0ef
+    result: 0x90e0ef
 ds-embeds:
   project-list: 0x00b0f4
   online: 0x43B581
@@ -61,8 +68,4 @@ ds-embeds:
   project-redefine-requested: 0xfe9a37
   warn: 0xf2cc0d
   error: 0xed4245
-  progreso:
-    global: 0x03045E
-    miembros: 0x0077B6
-    pais: 0x00b4d8
-    division: 0x90e0ef
+    

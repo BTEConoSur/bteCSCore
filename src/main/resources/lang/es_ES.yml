@@ -1326,44 +1326,59 @@ ds-help:
           usage: "/progreso pais <nombre_pais>"
           description: "Muestra el progreso y estadísticas del país especificado."
         division:
-          usage: "/progreso division <nombre_division>"
+          usage: "/progreso division <búsqueda>"
           description: "Muestra el progreso de la división especificada."
+ds-progreso:
+  miembros:
+    title: "Estadísticas de jugadores registrados"
+    fields:    
+      total-jugadores: "Total de jugadores"
+      jugadores-argentina: "Argentina"
+      jugadores-chile: "Chile"
+      jugadores-uruguay: "Uruguay"
+      jugadores-paraguay: "Paraguay"
+      jugadores-peru: "Perú"
+      jugadores-bolivia: "Bolivia"
+      jugadores-internacional: "Internacional"
+  global:
+    title: "Estadísticas globales de proyectos"
+    fields:
+      total-proyectos: "Total de proyectos"
+      area-construida: "Área completada"
+      area-en-progreso: "Área en progreso"
+      completados: "Completados"
+      activos: "Activos"
+      editando: "En edición"
+      abandonados: "Abandonados"
+      en-revision: "En revisión"
+  pais:
+    title: "Progreso de %pais.nombrePublico%"
+    fields:
+      jugadores: "Jugadores"
+      total-proyectos: "Total de proyectos"
+      area-construida: "Área completada"
+      area-en-progreso: "Área en progreso"
+      completados: "Completados"
+      activos: "Activos"
+      editando: "En edición"
+      abandonados: "Abandonados"
+      en-revision: "En revisión"
+  division:
+    search:
+      title: "Se han encontrado %cantidad% divisiones"
+      line1: "Búsqueda: \"%search%\""
+      line12: "País: %pais.nombrePublico%"
+      line2: "Selecciona la división que deseas consultar."
+      next-page: "Página siguiente"
+      previous-page: "Página anterior"
+      cancel: "Cancelar"
+      placeholder: "Selecciona una división"
+      page: "%currentPage% / %totalPages%"
+      footer: "Página %currentPage% de %totalPages%"
+      field-name: "%division.nam%"
+      field-desc: "%division.paisNombre%, %division.contexto%"
+      
 ds-embeds:
-  progreso:
-    miembros:
-      title: "Estadísticas de jugadores registrados"
-      fields:    
-        total-jugadores: "Total de jugadores"
-        jugadores-argentina: "Argentina"
-        jugadores-chile: "Chile"
-        jugadores-uruguay: "Uruguay"
-        jugadores-paraguay: "Paraguay"
-        jugadores-peru: "Perú"
-        jugadores-bolivia: "Bolivia"
-        jugadores-internacional: "Internacional"
-    global:
-      title: "Estadísticas globales de proyectos"
-      fields:
-        total-proyectos: "Total de proyectos"
-        area-construida: "Área completada"
-        area-en-progreso: "Área en progreso"
-        completados: "Completados"
-        activos: "Activos"
-        editando: "En edición"
-        abandonados: "Abandonados"
-        en-revision: "En revisión"
-    pais:
-      title: "Progreso de %pais.nombrePublico%"
-      fields:
-        jugadores: "Jugadores"
-        total-proyectos: "Total de proyectos"
-        area-construida: "Área completada"
-        area-en-progreso: "Área en progreso"
-        completados: "Completados"
-        activos: "Activos"
-        editando: "En edición"
-        abandonados: "Abandonados"
-        en-revision: "En revisión"
   project-list:
     title: "Lista de proyectos de %player.nombre%"
     no-projects: "No hay proyectos para mostrar."

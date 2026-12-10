@@ -2,12 +2,10 @@ package com.bteconosur.core.chat;
 
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.EnumMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -556,9 +554,9 @@ public class ChatUtil {
     public static MessageEmbed getDsProgresoMiembros(Language language) {
         String author = LanguageHandler.getText(language, "ds-embeds.author");
         String iconUrl = config.getString("cono-sur-logo");
-        String title = LanguageHandler.getText(language, "ds-embeds.progreso.miembros.title");
-        EmbedBuilder eb = new EmbedBuilder().setTitle(title).setAuthor(author, null, iconUrl).setColor(embedColors.getInt("ds-embeds.progreso.miembros"));
-        String path = "ds-embeds.progreso.miembros.fields.";
+        String title = LanguageHandler.getText(language, "ds-progreso.miembros.title");
+        EmbedBuilder eb = new EmbedBuilder().setTitle(title).setAuthor(author, null, iconUrl).setColor(embedColors.getInt("ds-progreso.miembros"));
+        String path = "ds-progreso.miembros.fields.";
         PlayerRegistry playerRegistry = PlayerRegistry.getInstance();
         PaisRegistry paisRegistry = PaisRegistry.getInstance();
 
@@ -584,10 +582,10 @@ public class ChatUtil {
     public static MessageEmbed getDsProgesoGlobal(Language language) {
         String author = LanguageHandler.getText(language, "ds-embeds.author");
         String iconUrl = config.getString("cono-sur-logo");
-        String title = LanguageHandler.getText(language, "ds-embeds.progreso.global.title");
-        EmbedBuilder eb = new EmbedBuilder().setTitle(title).setAuthor(author, null, iconUrl).setColor(embedColors.getInt("ds-embeds.progreso.global"));
+        String title = LanguageHandler.getText(language, "ds-progreso.global.title");
+        EmbedBuilder eb = new EmbedBuilder().setTitle(title).setAuthor(author, null, iconUrl).setColor(embedColors.getInt("ds-progreso.global"));
         ProyectoRegistry pr = ProyectoRegistry.getInstance();
-        String path = "ds-embeds.progreso.global.fields.";
+        String path = "ds-progreso.global.fields.";
 
         int totalProyectos = pr.getTotalCount();
         Map<Estado, Integer> counts = pr.getEstadosCount();
@@ -617,10 +615,10 @@ public class ChatUtil {
     public static MessageEmbed getDsProgesoPais(Language language, Pais pais) {
         String author = LanguageHandler.getText(language, "ds-embeds.author");
         String iconUrl = config.getString("cono-sur-logo");
-        String title = LanguageHandler.replaceDS("ds-embeds.progreso.pais.title", language, pais);
-        EmbedBuilder eb = new EmbedBuilder().setTitle(title).setAuthor(author, null, iconUrl).setColor(embedColors.getInt("ds-embeds.progreso.pais"));
+        String title = LanguageHandler.replaceDS("ds-progreso.pais.title", language, pais);
+        EmbedBuilder eb = new EmbedBuilder().setTitle(title).setAuthor(author, null, iconUrl).setColor(embedColors.getInt("ds-progreso.pais"));
         ProyectoRegistry pr = ProyectoRegistry.getInstance();
-        String path = "ds-embeds.progreso.pais.fields.";
+        String path = "ds-progreso.pais.fields.";
 
         Map<Estado, Integer> counts = pr.getEstadosCount(pais);
         int playersCount = PlayerRegistry.getInstance().getPaisCount(pais);
@@ -652,6 +650,25 @@ public class ChatUtil {
             .addBlankField(true)
             .addField(LanguageHandler.getText(language, path + "en-revision"), String.valueOf(enRevision), true)
             .setImage("attachment://map.png");
+        return eb.build();
+    }
+
+    public static MessageEmbed getDsProgresoDivisionSearch(Language language, int page, String search, Pais pais, int results) {
+        String author = LanguageHandler.getText(language, "ds-embeds.author");
+        String iconUrl = config.getString("cono-sur-logo");
+        String title = LanguageHandler.getText(language, "ds-progreso.division.search.title").replace("%cantidad%", String.valueOf(results));
+        EmbedBuilder eb = new EmbedBuilder().setTitle(title).setAuthor(author, null, iconUrl).setColor(embedColors.getInt("ds-progreso.division.search"));
+        int totalPages = Math.max(1, (int) Math.ceil(results / (double) 25));
+        if (page < 1 || page > totalPages) page = 1;
+
+        String description = LanguageHandler.getText(language, "ds-progreso.division.search.line1").replace("%search%", search);
+        if (pais != null) {
+            description += "\n" + LanguageHandler.replaceDS("ds-progreso.division.search.line12", language, pais);
+        }
+        description += "\n" + LanguageHandler.getText(language, "ds-progreso.division.search.line2");
+        eb.setDescription(description)
+            .setFooter(LanguageHandler.getText(language, "ds-progreso.division.search.footer")
+                .replace("%currentPage%", String.valueOf(page)).replace("%totalPages%", String.valueOf(totalPages)));
         return eb.build();
     }
 

@@ -1,7 +1,10 @@
 package com.bteconosur.db.registry;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.Locale;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -402,6 +405,38 @@ public class PaisRegistry extends Registry<Long, Pais> {
         Division division = findDivisionByLocation(centroid.getX(), centroid.getY(), pais);
         if (division == null) return getDefaultDivision(pais);
         return division;
+    }
+
+    /**
+     * Busca divisiones por búsqueda de texto.
+     *
+     * @param search texto de búsqueda.
+     * @param paisId identificador del país para filtrar, o {@code null} para buscar en todos.
+     * @return lista de divisiones que coinciden con la búsqueda.
+     */
+    public List<Division> findDivisisionBySearch(String search, Long paisId) {
+        if (search == null || search.isBlank()) return Collections.emptyList();
+        String normalizedSearch = Normalizer.normalize(search.toLowerCase(Locale.ROOT), Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "");
+        String[] tokens = normalizedSearch.trim().split("\\s+");
+        return loadedDivisions.values().stream()
+                .flatMap(List::stream)
+                .filter(division -> paisId == null || division.getPais().getId().equals(paisId))
+                .filter(division -> getSearchScore(division, tokens) > 0)
+                .sorted(Comparator.comparingInt((Division division) -> getSearchScore(division, tokens)).reversed())
+                .toList();
+    }
+
+    private int getSearchScore(Division division, String[] tokens) {
+        String index = (division.getContexto() == null ? "" : division.getContexto())
+                + " " + (division.getFna() == null ? "" : division.getFna());
+        index = Normalizer.normalize(index.toLowerCase(Locale.ROOT), Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "");
+        int score = 0;
+        for (String token : tokens) {
+            if (index.contains(token)) score++;
+        }
+        return score;
     }
 
     /**

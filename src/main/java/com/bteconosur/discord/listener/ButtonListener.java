@@ -62,7 +62,7 @@ public class ButtonListener extends ListenerAdapter {
             if (ctx.getInteractionKey() == InteractionKey.CREATE_PROJECT) ProjectManager.getInstance().expiredCreateRequest(ctx.getProjectId(), ctx.getId());
             if (ctx.getInteractionKey() == InteractionKey.REDEFINE_PROJECT) ProjectManager.getInstance().expiredRedefineRequest(ctx.getProjectId(), ctx.getId());
             if (ctx.getInteractionKey() == InteractionKey.JOIN_PROJECT) ProjectManager.getInstance().expiredJoinRequest(messageId, ctx.getPlayerId());
-            if (ctx.getInteractionKey() == InteractionKey.PLAYER_INFO || ctx.getInteractionKey() == InteractionKey.HELP_COMMAND) {
+            if (ctx.getInteractionKey() == InteractionKey.PLAYER_INFO || ctx.getInteractionKey() == InteractionKey.HELP_COMMAND || ctx.getInteractionKey() == InteractionKey.PROGRESO_COMMAND) {
                 event.getMessage().delete().queue(
                     success -> {},
                     error -> ConsoleLogger.error(LanguageHandler.getText("ds-error.delete"), error)

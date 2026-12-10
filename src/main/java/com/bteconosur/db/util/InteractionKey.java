@@ -4,6 +4,7 @@ package com.bteconosur.db.util;
  * Claves de interacción utilizadas para identificar flujos y acciones.
  */
 public enum InteractionKey {
+    PROGRESO_COMMAND,
     HELP_COMMAND,
     PLAYER_INFO,
     JOIN_PROJECT,

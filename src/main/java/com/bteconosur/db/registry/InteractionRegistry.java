@@ -24,6 +24,8 @@ import com.bteconosur.discord.action.DiscordHelpAction;
 import com.bteconosur.discord.action.JoinProjectAction;
 import com.bteconosur.discord.action.ModalAction;
 import com.bteconosur.discord.action.PlayerInfoAction;
+import com.bteconosur.discord.action.ProgresoDivisionButtonAction;
+import com.bteconosur.discord.action.ProgresoDivisionSelectAction;
 import com.bteconosur.discord.action.RedefineProjectAction;
 import com.bteconosur.discord.action.RejectCreateProjectAction;
 import com.bteconosur.discord.action.RejectRedefineProjectAction;
@@ -66,6 +68,8 @@ public class InteractionRegistry extends Registry<Long, Interaction> {
         registerModalAction(InteractionKey.REJECT_REDEFINE_PROJECT, new RejectRedefineProjectAction());
         registerButtonAction(InteractionKey.HELP_COMMAND, new DiscordHelpAction());
         registerButtonAction(InteractionKey.PLAYER_INFO, new PlayerInfoAction());
+        registerButtonAction(InteractionKey.PROGRESO_COMMAND, new ProgresoDivisionButtonAction());
+        registerSelectAction(InteractionKey.PROGRESO_COMMAND, new ProgresoDivisionSelectAction());
         try {
             int expirationMinutes = config.getInt("interaction-expiration");
             long periodTicks = 20L * 60L * expirationMinutes;
